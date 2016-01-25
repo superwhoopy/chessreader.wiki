@@ -1,4 +1,4 @@
-# System structure
+## System structure
 
 * core: orchestrates communication between modules
 * camera interface: captures images from the webcam
@@ -7,7 +7,7 @@
 * chess engine interface: in the case of player-vs-computer games, handles communication with a chess engine like GNU-chess to recieve the move of the computer
 
 
-# Core orchestration
+## Core orchestration
 Interaction with the system will be done through a shell, with commands like `new game`, `next move`, etc. The logic is something like:
 
 * if `new game`, request calibration images and instantiate `ImageProcessor`;
@@ -17,7 +17,7 @@ Interaction with the system will be done through a shell, with commands like `ne
   * If move is valid (player-vs-player): continue.
 
 
-# TODO
+## TODO
 
 * use `python-chess` classes to replace the contents of the `chess` submodule (board, moves) and re-write the tests accordingly
 * write tests for the image processor (integrated with existing test framework)
@@ -26,7 +26,7 @@ Interaction with the system will be done through a shell, with commands like `ne
 
 
 
-# python-chess
+## `python-chess`
 
 * BaseBoard, Piece, Move
 * value of python-chess is to check that a move is valid.
