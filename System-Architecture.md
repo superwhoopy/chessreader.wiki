@@ -36,3 +36,5 @@ Interaction with the system will be done through a shell, with commands like `ne
 * Castling encodings:
    * kingside =  `e1g1`  or `e8g8`  
    * queenside = `e1c1` or  `e8c8`
+
+![Chessboard](https://upload.wikimedia.org/wikipedia/commons/a/a7/Chess_board_blank.svg)
