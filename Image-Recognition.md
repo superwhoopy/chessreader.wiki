@@ -26,6 +26,8 @@ When a new image comes in, we apply the 'square grid' to isolate each square, an
 To build the occupancy matrix, we take the absolute difference between the current image and the empty chessboard image. We perform these computations on the grayscale images (meaning that each pixel is only encoded by a single intensity value ranging from 0 to 255). We also perform [gamma corrections](https://en.wikipedia.org/wiki/Gamma_correction) on both input images and on the difference to increase the sensitivity of the detector. (However, a sweet spot needs to be found in the gamma values, because a low gamma would yield an image that is too noisy). We use gamma values of `0.1` for the input correction and `0.3` for the correction of the difference image.
 We then apply Otsu thresholding to the difference image, and for each square, we say that it is occupied if more than 20% of its pixels are white.
 
+![Otsu-thresholded images](https://cloud.githubusercontent.com/assets/7629631/12695782/8906ffbc-c750-11e5-828b-789e47197e6e.png)
+
 ### Color classification
 Once we have the occupancy matrix, we use the color classifier that was trained on the original image to determine the color of the occupied squares. The input features are computed in the same way as for the training step.
 
