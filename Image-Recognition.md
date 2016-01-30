@@ -9,6 +9,8 @@ At the start of the game, we start by calibrating the image processor using two 
 The image of the empty chessboard is used to map a grid to the chessboard, determining the positon of each square. This is done using a [Hough lines detector](http://scikit-image.org/docs/dev/auto_examples/edges/plot_line_hough_transform.html) applied to the image of the empty chessboard after applying a [Canny filter](http://scikit-image.org/docs/dev/auto_examples/edges/plot_canny.html) to it.
 We select the most significant 8 horizontal and vertical Hough lines, and compute their intersections to obtain the coordinates of the edges of the 64 squares of the chessboard. 
 
+![Chessboard squares](https://cloud.githubusercontent.com/assets/7629631/12695780/72cc26f0-c750-11e5-952d-5360da6bb1a4.png)
+
 ### Training the color classifier
 The image of the chessboard in initial position is then used to train a color classifier, which takes as input the image of an occupied square and determines the color (`BLACK` or `WHITE`) of the corresponding piece.
 The classifier is a [nearest neighbour classifier](http://scikit-learn.org/stable/modules/generated/sklearn.neighbors.NearestNeighbors.html#sklearn.neighbors.NearestNeighbors).
