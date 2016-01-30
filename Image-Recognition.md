@@ -18,7 +18,7 @@ The input data to the classifier is the average color of the piece ; the exact r
 
 The colors are encoded in [Lab space](https://en.wikipedia.org/wiki/Lab_color_space) instead of RGB, as the Lab space is meant to be a more accurate reflection of human color perception, in the sense that the euclidian distance between two colors in Lab space  reflects the 'closeness' perceived by the human eye between two colors. (A difference of < 2 in Lab space is deemed 'just noticeable' by the human eye).
 
-<img src="http://www.colourphil.co.uk/images/lab_colourspace_3.jpg" width="300">
+![](http://www.colourphil.co.uk/images/lab_colourspace_3.jpg)
 
 ## BlindBoard prediction
 
