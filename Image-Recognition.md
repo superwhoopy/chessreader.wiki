@@ -22,6 +22,8 @@ The colors are encoded in [Lab space](https://en.wikipedia.org/wiki/Lab_color_sp
 
 When a new image comes in, we apply the 'square grid' to isolate each square, and for each square, we determine whether it is occupied (thus building an 'occupancy matrix'), and if it is, we estimate the color of the piece.
 
+![Input image ](https://cloud.githubusercontent.com/assets/7629631/12695783/8bb3ffbc-c750-11e5-9273-ff0baeb3cc95.png)
+
 ### Occupancy matrix estimation
 To build the occupancy matrix, we take the absolute difference between the current image and the empty chessboard image. We perform these computations on the grayscale images (meaning that each pixel is only encoded by a single intensity value ranging from 0 to 255). We also perform [gamma corrections](https://en.wikipedia.org/wiki/Gamma_correction) on both input images and on the difference to increase the sensitivity of the detector. (However, a sweet spot needs to be found in the gamma values, because a low gamma would yield an image that is too noisy). We use gamma values of `0.1` for the input correction and `0.3` for the correction of the difference image.
 We then apply Otsu thresholding to the difference image, and for each square, we say that it is occupied if more than 20% of its pixels are white.
