@@ -12,7 +12,7 @@ We select the most significant 8 horizontal and vertical Hough lines, and comput
 ### Training the color classifier
 The image of the chessboard in initial position is then used to train a color classifier, which takes as input the image of an occupied square and determines the color (`BLACK` or `WHITE`) of the corresponding piece.
 The classifier is a [nearest neighbour classifier](http://scikit-learn.org/stable/modules/generated/sklearn.neighbors.NearestNeighbors.html#sklearn.neighbors.NearestNeighbors).
-The input data to the classifier is the average color of the piece (the exact region of the piece is detected for each square using a mask derived from [Otsu thresholding)(https://en.wikipedia.org/wiki/Otsu%27s_method) applied to the original image.
+The input data to the classifier is the average color of the piece (the exact region of the piece is detected for each square using a mask derived from [Otsu thresholding](https://en.wikipedia.org/wiki/Otsu%27s_method) applied to the original image.
 
 The colors are encoded in [Lab space](https://en.wikipedia.org/wiki/Lab_color_space) instead of RGB, as the Lab space is meant to be a more accurate reflection of human color perception, in the sense that the euclidian distance between two colors in Lab space  reflects the 'closeness' perceived by the human eye between two colors. (A difference of < 2 in Lab space is deemed 'just noticeable' by the human eye).
 
@@ -21,7 +21,7 @@ The colors are encoded in [Lab space](https://en.wikipedia.org/wiki/Lab_color_sp
 When a new image comes in, we apply the 'square grid' to isolate each square, and for each square, we determine whether it is occupied (thus building an 'occupancy matrix'), and if it is, we estimate the color of the piece.
 
 ### Occupancy matrix estimation
-To build the occupancy matrix, we take the absolute difference between the current image and the empty chessboard image. We perform these computations on the grayscale images (meaning that each pixel is only encoded by a single intensity value ranging from 0 to 255). We also perform (gamma corrections)[https://en.wikipedia.org/wiki/Gamma_correction] on both input images and on the difference to increase the sensitivity of the detector. (However, a sweet spot needs to be found in the gamma values, because a low gamma would yield an image that is too noisy). We use gamma values of `0.1` for the input correction and `0.3` for the correction of the difference image.
+To build the occupancy matrix, we take the absolute difference between the current image and the empty chessboard image. We perform these computations on the grayscale images (meaning that each pixel is only encoded by a single intensity value ranging from 0 to 255). We also perform [gamma corrections](https://en.wikipedia.org/wiki/Gamma_correction) on both input images and on the difference to increase the sensitivity of the detector. (However, a sweet spot needs to be found in the gamma values, because a low gamma would yield an image that is too noisy). We use gamma values of `0.1` for the input correction and `0.3` for the correction of the difference image.
 We then apply Otsu thresholding to the difference image, and for each square, we say that it is occupied if more than 20% of its pixels are white.
 
 ### Color classification
