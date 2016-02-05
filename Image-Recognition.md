@@ -6,7 +6,7 @@ At the start of the game, we start by calibrating the image processor using two 
 * the image of the chessboard with all pieces in their initial position
 
 ### Identifying the squares
-The image of the empty chessboard is used to map a grid to the chessboard, determining the positon of each square. This is done using a [Hough lines detector](http://scikit-image.org/docs/dev/auto_examples/edges/plot_line_hough_transform.html) applied to the image of the empty chessboard after applying a [Canny filter](http://scikit-image.org/docs/dev/auto_examples/edges/plot_canny.html) to it.
+The image of the empty chessboard is used to map a grid to the chessboard, determining the positon of each square. This is done using a [Hough lines detector](http://scikit-image.org/docs/dev/auto_examples/plot_line_hough_transform.html) applied to the image of the empty chessboard after applying a [Canny filter](http://scikit-image.org/docs/dev/auto_examples/edges/plot_canny.html) to it.
 We select the most significant 8 horizontal and vertical Hough lines, and compute their intersections to obtain the coordinates of the edges of the 64 squares of the chessboard. 
 
 <p align="center"><img align="center" src="https://cloud.githubusercontent.com/assets/7629631/12695780/72cc26f0-c750-11e5-952d-5360da6bb1a4.png" width="300"></p>
